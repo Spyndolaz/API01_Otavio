@@ -14,7 +14,7 @@ public record EventoResponseDTO(
 
         Double valorIngresso,
 
-        Long localId,
+        Long localId
 
         //TODO: retornar informações do local
 ) {

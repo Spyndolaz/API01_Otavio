@@ -28,15 +28,13 @@ public class InscricaoService {
                 .toList();
     }
 
-    public InscricaoResponseDTO buscarPorId(Long id) {
-        Inscricao inscricao = inscricaoRepository.findById(id)
+    public InscricaoResponseDTO buscarPorId(Long idInscricao) {
+        return inscricaoRepository.findById(idInscricao)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Inscrição não encontrada"));
-
-        return converterParaResponse(inscricao);
     }
 
     public InscricaoResponseDTO cadastrar(InscricaoRequestDTO dto) {
-        Evento evento = eventoRepository.findById(dto.eventoId())
+        Evento evento = eventoRepository.findById(dto.idEvento());
                 //TODO: adicionar a exception
 
         Inscricao inscricao = new Inscricao();
@@ -44,18 +42,18 @@ public class InscricaoService {
         inscricao.setNomeParticipante(dto.nomeParticipante());
         inscricao.setEmailParticipante(dto.emailParticipante());
         inscricao.setStatus(dto.status());
-        inscricao.setEvento(evento);
+        inscricao.setEvento(dto.evento);
 
         Inscricao salva = inscricaoRepository.save(inscricao);
 
         return converterParaResponse(salva);
     }
 
-    public InscricaoResponseDTO atualizar(Long id, InscricaoRequestDTO dto) {
-        Inscricao inscricao = inscricaoRepository.findById(id)
+    public InscricaoResponseDTO atualizar(Long idInscricao, InscricaoRequestDTO dto) {
+        Inscricao inscricao = inscricaoRepository.findById(idInscricao);
                 //TODO: adicionar a exception
 
-        Evento evento = eventoRepository.findById(dto.eventoId())
+        Evento evento = eventoRepository.findById(dto.eventoId());
                 //TODO: adicionar a exception
 
         inscricao.setNomeParticipante(dto.nomeParticipante());
@@ -68,8 +66,8 @@ public class InscricaoService {
         return converterParaResponse(atualizada);
     }
 
-    public void deletar(Long id) {
-        Inscricao inscricao = inscricaoRepository.findById(id)
+    public void deletar(Long idInscricao) {
+        Inscricao inscricao = inscricaoRepository.deleteById(idInscricao);
                     //TODO: adicionar a exception
 
         //TODO: chamar método de deletar do repository

@@ -1,7 +1,4 @@
 package org.example.eventos.dto;
 
-public class LocalEventoResponseDTO (
-
+public class LocalEventoResponseDTO(){}
         //TODO: colocar dados trazidos no response
-){
-}
