@@ -12,8 +12,8 @@ public class SwaggerConfig {
     public OpenAPI apiInfo() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("API de ... [COMPLETE AQUI]")
-                        .description("API desenvolvida para... [COMPLETE AQUI]")
+                        .title("API de eventos")
+                        .description("API desenvolvida para gerenciar eventos, suas inscrições e locais")
                         .version("1.0.0"));
     }
 }

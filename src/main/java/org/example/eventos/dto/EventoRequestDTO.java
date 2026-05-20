@@ -8,6 +8,8 @@ import java.time.LocalDate;
 public record EventoRequestDTO(
 
         //TODO: colocar validações de entrada de dados
+
+        Long id,
         String nome,
 
         String descricao,

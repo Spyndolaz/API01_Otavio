@@ -30,7 +30,7 @@ public class InscricaoService {
 
     public InscricaoResponseDTO buscarPorId(Long idInscricao) {
         return inscricaoRepository.findById(idInscricao)
-                .orElseThrow(() -> new RecursoNaoEncontradoException("Inscrição não encontrada"));
+                .RecursoNaoEncontrado(() -> new RecursoNaoEncontradoException("Inscrição não encontrada"));
     }
 
     public InscricaoResponseDTO cadastrar(InscricaoRequestDTO dto) {
@@ -42,7 +42,7 @@ public class InscricaoService {
         inscricao.setNomeParticipante(dto.nomeParticipante());
         inscricao.setEmailParticipante(dto.emailParticipante());
         inscricao.setStatus(dto.status());
-        inscricao.setEvento(dto.evento);
+        inscricao.setEvento(dto.evento());
 
         Inscricao salva = inscricaoRepository.save(inscricao);
 
@@ -53,7 +53,7 @@ public class InscricaoService {
         Inscricao inscricao = inscricaoRepository.findById(idInscricao);
                 //TODO: adicionar a exception
 
-        Evento evento = eventoRepository.findById(dto.eventoId());
+        Evento evento = eventoRepository.findByIdEvento(dto.idEvento());
                 //TODO: adicionar a exception
 
         inscricao.setNomeParticipante(dto.nomeParticipante());
@@ -67,23 +67,38 @@ public class InscricaoService {
     }
 
     public void deletar(Long idInscricao) {
-        Inscricao inscricao = inscricaoRepository.deleteById(idInscricao);
+       inscricaoRepository.deleteById(idInscricao);
                     //TODO: adicionar a exception
 
         //TODO: chamar método de deletar do repository
     }
 
-    public List<InscricaoResponseDTO> listarPorEvento(Long idEvento) {
-        return inscricaoRepository.findByEventoId(idEvento)
+    public List<InscricaoResponseDTO> listarPorEvento(InscricaoRequestDTO dto) {
+        return inscricaoRepository.findByEventoId(dto.idEvento())
                 .stream()
                 .map(this::converterParaResponse)
                 .toList();
     }
 
-    private InscricaoResponseDTO converterParaResponse(Inscricao inscricao) {
-        return new InscricaoResponseDTO(
-                //TODO: fazer os gets de "inscricao" conforme o que deve aparecer no response
+    private InscricaoResponseDTO converterParaResponse(InscricaoRequestDTO dto) {
 
-        );
+        Evento evento = eventoRepository.findById(dto.idEvento());
+
+        Inscricao inscricao = new Inscricao();
+
+        return new InscricaoResponseDTO(
+
+                inscricao.getNomeParticipante(dto.nomeParticipante());
+        inscricao.getEmailParticipante(dto.emailParticipante());
+        inscricao.getStatus(dto.status());
+        inscricao.getEvento(evento);
+)
+
+        Inscricao salvo = new inscricaoRepository.save(inscricao);
+        return (salvo);
+
+
     }
 }
+//TODO: fazer os gets de "inscricao" conforme o que deve aparecer no response
+// TODO: adicionar a exception
